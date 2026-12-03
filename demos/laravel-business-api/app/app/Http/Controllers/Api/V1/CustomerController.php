@@ -14,28 +14,33 @@ class CustomerController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $filters = $request->validate([
+            'search' => ['sometimes', 'string', 'max:120'],
+            'status' => ['sometimes', 'in:active,inactive'],
+            'sort' => ['sometimes', 'in:name,created_at,updated_at'],
+            'direction' => ['sometimes', 'in:asc,desc'],
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+        ]);
         $organization = $this->organization($request);
         $query = $organization->customers();
 
-        if ($request->filled('search')) {
-            $search = $request->string('search')->toString();
+        if (isset($filters['search'])) {
+            $search = $filters['search'];
             $needle = '%'.mb_strtolower($search).'%';
             $query->where(fn ($builder) => $builder
                 ->whereRaw('LOWER(name) LIKE ?', [$needle])
                 ->orWhereRaw('LOWER(email) LIKE ?', [$needle]));
         }
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->string('status')->toString());
+        if (isset($filters['status'])) {
+            $query->where('status', $filters['status']);
         }
 
-        $sort = $request->query('sort', 'created_at');
-        abort_unless(in_array($sort, ['name', 'created_at', 'updated_at'], true), 422);
-        $direction = $request->query('direction', 'desc');
-        abort_unless(in_array($direction, ['asc', 'desc'], true), 422);
+        $sort = $filters['sort'] ?? 'created_at';
+        $direction = $filters['direction'] ?? 'desc';
 
         return response()->json([
-            'data' => $query->orderBy($sort, $direction)->paginate(min((int) $request->query('per_page', 15), 100)),
+            'data' => $query->orderBy($sort, $direction)->paginate((int) ($filters['per_page'] ?? 15)),
         ]);
     }
 
