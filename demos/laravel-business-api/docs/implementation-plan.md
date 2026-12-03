@@ -29,9 +29,9 @@
 - [ ] Add project factories and seeders.
 - [x] Implement tenant-scoped customer CRUD and archive behavior.
 - [x] Add allow-listed customer search, filters, sorting, and pagination.
-- [ ] Implement project endpoints and customer-organization validation.
-- [ ] Add Policies and feature tests for all roles.
-- [ ] Execute tenant-isolation feature tests.
+- [x] Implement tenant-scoped project endpoints and customer-organization validation.
+- [ ] Add Policies and complete role-specific feature tests.
+- [ ] Execute customer/project tenant-isolation feature tests.
 
 **Acceptance:** CRUD, validation, pagination, and tenant-isolation tests pass for both resources.
 
