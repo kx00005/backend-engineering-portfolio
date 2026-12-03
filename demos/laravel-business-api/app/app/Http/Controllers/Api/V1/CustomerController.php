@@ -19,9 +19,10 @@ class CustomerController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->string('search')->toString();
+            $needle = '%'.mb_strtolower($search).'%';
             $query->where(fn ($builder) => $builder
-                ->where('name', 'ilike', '%'.$search.'%')
-                ->orWhere('email', 'ilike', '%'.$search.'%'));
+                ->whereRaw('LOWER(name) LIKE ?', [$needle])
+                ->orWhereRaw('LOWER(email) LIKE ?', [$needle]));
         }
 
         if ($request->filled('status')) {
