@@ -110,7 +110,9 @@ class CustomerController extends Controller
 
     private function findCustomer(Request $request, int $id): Customer
     {
-        return $this->organization($request)->customers()->findOrFail($id);
+        return Customer::query()
+            ->where('organization_id', $this->organization($request)->getKey())
+            ->findOrFail($id);
     }
 
     private function authorizeWrite(Request $request): void
