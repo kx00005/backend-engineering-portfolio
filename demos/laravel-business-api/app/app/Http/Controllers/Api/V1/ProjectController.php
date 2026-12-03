@@ -55,16 +55,16 @@ class ProjectController extends Controller
         return response()->json(['data' => $project->load('customer:id,name')], 201);
     }
 
-    public function show(Request $request, int $project): JsonResponse
+    public function show(Request $request, int $organization, int $project): JsonResponse
     {
-        return response()->json(['data' => $this->findProject($request, $project)->load('customer:id,name')]);
+        return response()->json(['data' => $this->findProject($request, $organization, $project)->load('customer:id,name')]);
     }
 
-    public function update(Request $request, int $project): JsonResponse
+    public function update(Request $request, int $organization, int $project): JsonResponse
     {
         $data = $this->validatedData($request, true);
-        $record = DB::transaction(function () use ($request, $project, $data): Project {
-            $record = $this->findProject($request, $project);
+        $record = DB::transaction(function () use ($request, $organization, $project, $data): Project {
+            $record = $this->findProject($request, $organization, $project);
             $record->update($data);
             $this->audit($request, 'project.updated', $record);
             return $record->refresh();
@@ -73,11 +73,11 @@ class ProjectController extends Controller
         return response()->json(['data' => $record->load('customer:id,name')]);
     }
 
-    public function destroy(Request $request, int $project): JsonResponse
+    public function destroy(Request $request, int $organization, int $project): JsonResponse
     {
         abort_unless(in_array($request->attributes->get('current_membership')->role, ['owner', 'admin'], true), 403);
-        DB::transaction(function () use ($request, $project): void {
-            $record = $this->findProject($request, $project);
+        DB::transaction(function () use ($request, $organization, $project): void {
+            $record = $this->findProject($request, $organization, $project);
             $record->delete();
             $this->audit($request, 'project.archived', $record);
         });
@@ -105,9 +105,12 @@ class ProjectController extends Controller
         return $request->attributes->get('current_organization');
     }
 
-    private function findProject(Request $request, int $id): Project
+    private function findProject(Request $request, int $organizationId, int $projectId): Project
     {
-        return $this->organization($request)->projects()->findOrFail($id);
+        $organization = $this->organization($request);
+        abort_unless((int) $organization->getKey() === $organizationId, 404);
+
+        return $organization->projects()->findOrFail($projectId);
     }
 
     private function audit(Request $request, string $action, Project $project): void
