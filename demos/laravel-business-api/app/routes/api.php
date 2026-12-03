@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\OrganizationController;
+use App\Http\Controllers\Api\V1\ProjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -33,6 +34,11 @@ Route::prefix('v1')->group(function (): void {
                 Route::get('/customers/{customer}', [CustomerController::class, 'show']);
                 Route::patch('/customers/{customer}', [CustomerController::class, 'update']);
                 Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
+                Route::get('/projects', [ProjectController::class, 'index']);
+                Route::post('/projects', [ProjectController::class, 'store']);
+                Route::get('/projects/{project}', [ProjectController::class, 'show']);
+                Route::patch('/projects/{project}', [ProjectController::class, 'update']);
+                Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
             });
     });
 });
