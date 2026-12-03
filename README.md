@@ -1,4 +1,4 @@
-# Ninh — Backend & Full-stack Engineering
+# Backend & Full-stack Engineering
 
 **Senior Backend & Full-stack Engineer · Technical Lead**
 
