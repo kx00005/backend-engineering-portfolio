@@ -26,7 +26,7 @@ curl http://localhost:8080/api/v1/health
 Run tests:
 
 ```bash
-docker compose exec app php artisan test
+docker compose exec app ./vendor/bin/phpunit
 ```
 
 The current branch includes the Laravel application foundation, PostgreSQL schema, Sanctum token authentication, organization creation, organization membership middleware, tenant-scoped customer and project endpoints, audit events for customer/project mutations, and initial feature tests. Runtime verification is still pending; do not treat these features as release-ready until the Docker setup and CI test suite pass.
