@@ -37,9 +37,10 @@ This repository is the index for my public engineering portfolio. Independent de
 
 ### In progress: Laravel Business API
 
-An independent multi-tenant business API demonstration covering authentication, organization membership, customer/project management, authorization, tenant isolation, audit logging, and automated tests.
+An independent multi-tenant business API demonstration. The implementation branch now contains the Laravel application skeleton, token authentication, organization membership, tenant-scoped customer endpoints, database schema, and initial tests. Docker/runtime and CI verification are still pending.
 
 - [Project brief and setup status](demos/laravel-business-api/README.md)
+- [Runnable application source](demos/laravel-business-api/app/README.md)
 - [Architecture](demos/laravel-business-api/docs/architecture.md)
 - [Database design](demos/laravel-business-api/docs/database-design.md)
 - [API contract](demos/laravel-business-api/docs/api-contract.md)
