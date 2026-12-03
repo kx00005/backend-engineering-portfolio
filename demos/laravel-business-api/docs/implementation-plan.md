@@ -2,32 +2,36 @@
 
 ## Phase 0 — Foundation
 
-- [ ] Bootstrap Laravel 13 application on PHP 8.3+.
-- [ ] Configure PostgreSQL and Docker Compose.
-- [ ] Add health endpoint and environment example.
-- [ ] Add formatting/static checks and PHPUnit test command.
+- [x] Add Laravel 13 application skeleton on PHP 8.3+ (runtime not yet verified).
+- [x] Add PostgreSQL and Docker Compose configuration (runtime not yet verified).
+- [x] Add health endpoint and environment example.
+- [x] Add Pint and PHPUnit configuration.
 - [ ] Add OpenAPI 3.1 baseline.
+- [ ] Execute Docker smoke test and PHPUnit suite; record actual results.
 
 **Acceptance:** a clean checkout can start through documented Docker commands; migrations run; the test suite runs in the container.
 
 ## Phase 1 — Identity and organizations
 
-- [ ] Install/configure Laravel Sanctum.
-- [ ] Implement registration, login, current-user, and current-token revocation.
-- [ ] Create organization and owner membership in one database transaction.
-- [ ] List organizations for the authenticated user.
-- [ ] Implement organization membership middleware and Policies.
-- [ ] Implement role changes/removal with owner-protection rules.
+- [x] Add Laravel Sanctum dependency and token model support (runtime not yet verified).
+- [x] Implement registration, login, current-user, and current-token revocation.
+- [x] Create organization and owner membership in one database transaction.
+- [x] List organizations for the authenticated user.
+- [x] Implement organization membership middleware.
+- [ ] Implement Policies, role changes/removal, and owner-protection rules.
+- [ ] Execute authentication and organization feature tests.
 
 **Acceptance:** authentication tests pass; users can belong to multiple organizations; non-members cannot access organization routes; an organization cannot be left without an owner through supported operations.
 
 ## Phase 2 — Customers and projects
 
-- [ ] Add customer and project migrations, models, factories, and seeders.
-- [ ] Implement tenant-scoped CRUD and archive behavior.
-- [ ] Add allow-listed search, filters, sorting, and pagination.
-- [ ] Validate that a project's customer belongs to the same organization.
-- [ ] Add Policies and feature tests for all roles.
+- [x] Add customer and project migrations and core models.
+- [ ] Add project factories and seeders.
+- [x] Implement tenant-scoped customer CRUD and archive behavior.
+- [x] Add allow-listed customer search, filters, sorting, and pagination.
+- [x] Implement tenant-scoped project endpoints and customer-organization validation.
+- [ ] Add Policies and complete role-specific feature tests.
+- [ ] Execute customer/project tenant-isolation feature tests.
 
 **Acceptance:** CRUD, validation, pagination, and tenant-isolation tests pass for both resources.
 
