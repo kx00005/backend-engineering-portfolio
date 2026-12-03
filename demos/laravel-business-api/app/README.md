@@ -29,7 +29,7 @@ Run tests:
 docker compose exec app php artisan test
 ```
 
-The current branch includes the Laravel application foundation, PostgreSQL schema, Sanctum token authentication, organization creation, organization membership middleware, tenant-scoped customer endpoints, audit events for customer mutations, and initial feature tests. Runtime verification is still pending; do not treat these features as release-ready until the Docker setup and CI test suite pass.
+The current branch includes the Laravel application foundation, PostgreSQL schema, Sanctum token authentication, organization creation, organization membership middleware, tenant-scoped customer and project endpoints, audit events for customer/project mutations, and initial feature tests. Runtime verification is still pending; do not treat these features as release-ready until the Docker setup and CI test suite pass.
 
 ## Local credentials
 
