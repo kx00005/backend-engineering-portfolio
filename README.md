@@ -33,13 +33,19 @@ Worked across Android application flows and backend integration for operational 
 
 ## Current Portfolio Work
 
-This repository is the index for my public engineering portfolio. Independent demonstrations and technical write-ups will be added here as they are implemented and verified.
+This repository is the index for my public engineering portfolio. Independent demonstrations and technical write-ups are kept separate from client work.
 
-Planned independent demonstrations:
-- Laravel business API
-- Secure webhook and third-party API integration patterns
-- AI provider integration
-- Architecture notes, API examples, and test evidence
+### In progress: Laravel Business API
+
+An independent multi-tenant business API demonstration covering authentication, organization membership, customer/project management, authorization, tenant isolation, audit logging, and automated tests.
+
+- [Project brief and setup status](demos/laravel-business-api/README.md)
+- [Architecture](demos/laravel-business-api/docs/architecture.md)
+- [Database design](demos/laravel-business-api/docs/database-design.md)
+- [API contract](demos/laravel-business-api/docs/api-contract.md)
+- [Implementation plan](demos/laravel-business-api/docs/implementation-plan.md)
+
+Later demonstrations may cover secure webhook integration and AI provider integration.
 
 Only independently created demonstration code will be published. Demonstrations will not be presented as client projects.
 
