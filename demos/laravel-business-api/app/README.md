@@ -29,7 +29,7 @@ Run tests:
 docker compose exec app php artisan test
 ```
 
-The initial application foundation and database schema are being implemented incrementally. The health endpoint is the first smoke-test target; authentication and tenant-scoped endpoints are added in subsequent implementation steps.
+The current branch includes the Laravel application foundation, PostgreSQL schema, Sanctum token authentication, organization creation, organization membership middleware, tenant-scoped customer endpoints, audit events for customer mutations, and initial feature tests. Runtime verification is still pending; do not treat these features as release-ready until the Docker setup and CI test suite pass.
 
 ## Local credentials
 
