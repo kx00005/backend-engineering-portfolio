@@ -91,6 +91,7 @@ class ProjectController extends Controller
     {
         $organization = $this->organization($request);
         $required = $partial ? 'sometimes|required' : 'required';
+
         return $request->validate([
             'name' => [$required, 'string', 'max:180'],
             'code' => [$required, 'string', 'max:40', Rule::unique('projects', 'code')->where('organization_id', $organization->id)->ignore($request->route('project'))],
