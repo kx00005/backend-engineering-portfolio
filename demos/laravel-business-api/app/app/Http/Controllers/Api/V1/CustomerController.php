@@ -59,6 +59,7 @@ class CustomerController extends Controller
             $organization = $this->organization($request);
             $customer = $organization->customers()->create($data);
             $this->audit($request, 'customer.created', $customer);
+
             return $customer;
         });
 
@@ -85,6 +86,7 @@ class CustomerController extends Controller
             $record = $this->findCustomer($request, $organization, $customer);
             $record->update($data);
             $this->audit($request, 'customer.updated', $record);
+
             return $record->refresh();
         });
 
