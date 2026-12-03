@@ -11,15 +11,14 @@ I bring 15+ years of software development experience, with a practical focus on 
 - **Backend engineering:** PHP, Laravel, Yii2, CakePHP, Go, Java, Spring Boot
 - **API development:** REST APIs, request validation, API documentation, and service integration
 - **Data & messaging:** MySQL, PostgreSQL, MongoDB, Oracle, Redis, RabbitMQ
-- **Payment & external integrations:** payment workflows, callbacks, transaction-state handling, third-party APIs
-- **AI integration:** integrating AI provider APIs into application workflows
+- **Third-party & AI integration:** integrating external service APIs and AI provider APIs into application workflows
 - **Frontend & mobile collaboration:** React, TypeScript, Next.js, Vue, Flutter, Android
 - **Engineering delivery:** Docker, Git, CI, code review, testing, release coordination
 
 ## Selected Experience
 
-### Enterprise application analysis and delivery
-Worked on enterprise application initiatives involving document workflows, approval processes, and electronic signatures. Responsibilities included requirements analysis, organizing work by modules, preparing business documentation, defining test cases, and collecting test evidence.
+### Enterprise workflow analysis and delivery support
+Worked on an enterprise application initiative involving document and approval workflows. Responsibilities included requirements analysis, preparing business documentation, defining test cases, and collecting test evidence. This description reflects the documented analysis and delivery-support scope; it does not claim production module implementation.
 
 ### Enterprise system modernization
 Contributed to modernization work involving legacy business systems, Spring Boot services, React/TypeScript applications, and Oracle. Work included API input validation, OpenAPI documentation updates, review feedback, and coordination across teams.
@@ -36,9 +35,9 @@ Worked across Android application flows and backend integration for operational 
 
 This repository is the index for my public engineering portfolio. Independent demonstrations and technical write-ups will be added here as they are implemented and verified.
 
-Planned focus:
+Planned independent demonstrations:
 - Laravel business API
-- API integration patterns, including secure webhook handling
+- Secure webhook and third-party API integration patterns
 - AI provider integration
 - Architecture notes, API examples, and test evidence
 
