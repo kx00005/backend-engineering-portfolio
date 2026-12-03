@@ -34,7 +34,7 @@
       "@php artisan key:generate",
       "@php artisan migrate --force"
     ],
-    "test": "@php artisan test",
+    "test": "@php vendor/bin/phpunit",
     "format": "pint"
   },
   "config": {
