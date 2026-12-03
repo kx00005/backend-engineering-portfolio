@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->text('notes')->nullable();
             $table->timestamps();
             $table->softDeletes();
+            $table->unique(['organization_id', 'id']);
             $table->index(['organization_id', 'status']);
             $table->index(['organization_id', 'created_at']);
         });
