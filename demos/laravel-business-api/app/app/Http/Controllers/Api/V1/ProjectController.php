@@ -49,6 +49,7 @@ class ProjectController extends Controller
         $project = DB::transaction(function () use ($request, $data): Project {
             $project = $this->organization($request)->projects()->create($data);
             $this->audit($request, 'project.created', $project);
+
             return $project;
         });
 
@@ -67,6 +68,7 @@ class ProjectController extends Controller
             $record = $this->findProject($request, $organization, $project);
             $record->update($data);
             $this->audit($request, 'project.updated', $record);
+
             return $record->refresh();
         });
 
