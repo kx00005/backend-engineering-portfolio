@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,5 +24,15 @@ Route::prefix('v1')->group(function (): void {
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/organizations', [OrganizationController::class, 'index']);
         Route::post('/organizations', [OrganizationController::class, 'store']);
+
+        Route::prefix('organizations/{organization}')
+            ->middleware('organization.member')
+            ->group(function (): void {
+                Route::get('/customers', [CustomerController::class, 'index']);
+                Route::post('/customers', [CustomerController::class, 'store']);
+                Route::get('/customers/{customer}', [CustomerController::class, 'show']);
+                Route::patch('/customers/{customer}', [CustomerController::class, 'update']);
+                Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
+            });
     });
 });
