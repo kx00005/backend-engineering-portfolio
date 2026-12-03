@@ -65,12 +65,12 @@ class CustomerController extends Controller
         return response()->json(['data' => $customer], 201);
     }
 
-    public function show(Request $request, int $customer): JsonResponse
+    public function show(Request $request, int $organization, int $customer): JsonResponse
     {
-        return response()->json(['data' => $this->findCustomer($request, $customer)]);
+        return response()->json(['data' => $this->findCustomer($request, $organization, $customer)]);
     }
 
-    public function update(Request $request, int $customer): JsonResponse
+    public function update(Request $request, int $organization, int $customer): JsonResponse
     {
         $this->authorizeWrite($request);
         $data = $request->validate([
@@ -81,8 +81,8 @@ class CustomerController extends Controller
             'notes' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        $record = DB::transaction(function () use ($request, $customer, $data): Customer {
-            $record = $this->findCustomer($request, $customer);
+        $record = DB::transaction(function () use ($request, $organization, $customer, $data): Customer {
+            $record = $this->findCustomer($request, $organization, $customer);
             $record->update($data);
             $this->audit($request, 'customer.updated', $record);
             return $record->refresh();
@@ -91,11 +91,11 @@ class CustomerController extends Controller
         return response()->json(['data' => $record]);
     }
 
-    public function destroy(Request $request, int $customer): JsonResponse
+    public function destroy(Request $request, int $organization, int $customer): JsonResponse
     {
         $this->authorizeWrite($request);
-        DB::transaction(function () use ($request, $customer): void {
-            $record = $this->findCustomer($request, $customer);
+        DB::transaction(function () use ($request, $organization, $customer): void {
+            $record = $this->findCustomer($request, $organization, $customer);
             $record->delete();
             $this->audit($request, 'customer.archived', $record);
         });
@@ -108,11 +108,12 @@ class CustomerController extends Controller
         return $request->attributes->get('current_organization');
     }
 
-    private function findCustomer(Request $request, int $id): Customer
+    private function findCustomer(Request $request, int $organizationId, int $customerId): Customer
     {
-        return Customer::query()
-            ->where('organization_id', $this->organization($request)->getKey())
-            ->findOrFail($id);
+        $organization = $this->organization($request);
+        abort_unless((int) $organization->getKey() === $organizationId, 404);
+
+        return $organization->customers()->findOrFail($customerId);
     }
 
     private function authorizeWrite(Request $request): void
