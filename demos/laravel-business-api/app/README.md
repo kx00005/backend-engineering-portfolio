@@ -9,9 +9,10 @@ This directory contains the runnable Laravel application source.
 
 ## Start
 
-From this directory:
+From this directory, create the local environment file first:
 
 ```bash
+cp .env.example .env
 docker compose up --build -d
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate
